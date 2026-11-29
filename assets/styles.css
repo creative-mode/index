@@ -451,3 +451,12 @@ main { overflow-x: clip; }
 .lang-toggle a { opacity: .55; transition: opacity .2s; }
 .lang-toggle a:hover { opacity: 1; }
 .lang-toggle b + a::before { content: "/"; margin-right: 8px; opacity: .6; }
+
+/* decoRA */
+.dc-demo { padding-block: clamp(24px, 4vw, 56px); }
+.dc-frame { width: 100%; height: min(88vh, 780px); border: 1px solid var(--line); border-radius: 28px; display: block; background: #fff; }
+.dc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.dc-note { margin: 14px 0 0; color: var(--muted); font-size: 15px; max-width: 46em; }
+.dc-next { margin: 28px 0 0; font-weight: 600; max-width: 46em; }
+.dc-who { padding-block: clamp(32px, 5vw, 72px); }
+@media (max-width: 760px) { .dc-frame { height: 86vh; border-radius: 18px; } }

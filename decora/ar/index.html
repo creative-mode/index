@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-AO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>decoRA · Veja o móvel na sua sala</title>
+<style>
+:root{--ink:#0b0b0c;--p:#9b27af;--l:#dd7bee;--soft:#f6f1f8;--line:#e6dfe9}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;font-size:24px;letter-spacing:-.03em}.logo b{color:var(--p)}header small{color:#6e6674}
+main{max-width:980px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+model-viewer{width:100%;height:56vh;min-height:340px;background:linear-gradient(180deg,#faf6fc,#efe7f4);border-radius:20px;--poster-color:transparent}
+.ar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:var(--p);color:#fff;border:0;border-radius:999px;padding:14px 22px;font-weight:800;font-size:16px;box-shadow:0 8px 24px -8px rgba(155,39,175,.7)}
+.info h1{font-size:24px;margin:2px 0}.k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--p);font-weight:700}
+.price{font-size:20px;font-weight:800;color:var(--p);margin:6px 0 12px}
+.dims{display:flex;gap:8px;margin-bottom:14px}.dims span{flex:1;background:var(--soft);border-radius:12px;padding:10px 6px;text-align:center;font-size:11px;color:#6e6674}.dims b{display:block;font-size:20px;color:var(--ink)}
+.sw{display:flex;gap:10px;align-items:center;margin:8px 0 16px}.sw button{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);background:var(--c)}.sw button.on{box-shadow:0 0 0 3px var(--p)}
+.btn{display:block;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:15px;background:var(--ink);color:#fff;margin-bottom:8px;width:100%}
+.btn.wa{background:#1fa971}.note{font-size:12px;color:#6e6674;line-height:1.5}
+.list{grid-column:1/-1;display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
+.list button{flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;text-align:left;min-width:150px}
+.list button.on{border-color:var(--p);background:var(--soft)}.list b{display:block;font-size:13px}.list span{font-size:11px;color:#6e6674}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="logo">deco<b>RA</b></div><a href="../app.html" style="font-weight:700;color:#9b27af;text-decoration:none">Montar a sala completa →</a></header>
+<main>
+<div style="position:relative"><model-viewer id="mv" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="1.1" shadow-softness="0.8" exposure="1.1" environment-image="neutral" interaction-prompt="none" alt="Móvel em 3D">
+<button slot="ar-button" class="ar">Ver na minha sala</button></model-viewer></div>
+<div class="info"><div class="k" id="cat"></div><h1 id="nm"></h1><div class="price" id="pr"></div>
+<div class="dims"><span><b id="w"></b>largura cm</span><span><b id="d"></b>profund. cm</span><span><b id="h"></b>altura cm</span></div>
+<div class="sw" id="sw"></div>
+<a class="btn wa" id="wa" target="_blank" rel="noopener">Partilhar no WhatsApp</a>
+<p class="note">Toque em <b>Ver na minha sala</b>, aponte o telemóvel para o chão e mova devagar. A peça aparece no tamanho real. No Android abre a RA do Google, no iPhone o Quick Look da Apple. Nada para instalar.</p></div>
+<div class="list" id="list"></div>
+</main>
+<script type="module" src="vendor/model-viewer.min.js"></script>
+<script>
+const CAT=[{"id": "sofa3", "cat": "Sofás", "name": "Sofá Luanda 3 lugares", "w": 2.1, "d": 0.95, "h": 0.85, "price": 289000, "finishes": [{"n": "Cinza grafite", "c": "#5b5f6b"}, {"n": "Azul petróleo", "c": "#2a7184"}, {"n": "Terracota", "c": "#b65b3b"}, {"n": "Areia", "c": "#cdb99b"}]}, {"id": "sofa2", "cat": "Sofás", "name": "Sofá Kilamba 2 lugares", "w": 1.6, "d": 0.92, "h": 0.85, "price": 219000, "finishes": [{"n": "Cinza grafite", "c": "#5b5f6b"}, {"n": "Azul petróleo", "c": "#2a7184"}, {"n": "Terracota", "c": "#b65b3b"}, {"n": "Areia", "c": "#cdb99b"}]}, {"id": "corner", "cat": "Sofás", "name": "Sofá de canto Talatona", "w": 2.6, "d": 1.7, "h": 0.85, "price": 465000, "finishes": [{"n": "Cinza grafite", "c": "#5b5f6b"}, {"n": "Azul petróleo", "c": "#2a7184"}, {"n": "Terracota", "c": "#b65b3b"}, {"n": "Areia", "c": "#cdb99b"}]}, {"id": "arm", "cat": "Sofás", "name": "Poltrona Benguela", "w": 0.8, "d": 0.82, "h": 0.85, "price": 98000, "finishes": [{"n": "Cinza grafite", "c": "#5b5f6b"}, {"n": "Azul petróleo", "c": "#2a7184"}, {"n": "Terracota", "c": "#b65b3b"}, {"n": "Areia", "c": "#cdb99b"}]}, {"id": "coffee", "cat": "Mesas", "name": "Mesa de centro Kianda", "w": 0.9, "d": 0.9, "h": 0.42, "price": 72000, "finishes": [{"n": "Nogueira", "c": "#6b4a33"}, {"n": "Carvalho claro", "c": "#c7a273"}, {"n": "Preto fosco", "c": "#232325"}, {"n": "Branco", "c": "#ece9e4"}]}, {"id": "dining", "cat": "Mesas", "name": "Mesa de jantar Mussulo", "w": 1.8, "d": 0.9, "h": 0.75, "price": 245000, "finishes": [{"n": "Nogueira", "c": "#6b4a33"}, {"n": "Carvalho claro", "c": "#c7a273"}, {"n": "Preto fosco", "c": "#232325"}, {"n": "Branco", "c": "#ece9e4"}]}, {"id": "chair", "cat": "Mesas", "name": "Cadeira Ilha", "w": 0.45, "d": 0.47, "h": 0.9, "price": 34000, "finishes": [{"n": "Cinza grafite", "c": "#5b5f6b"}, {"n": "Azul petróleo", "c": "#2a7184"}, {"n": "Terracota", "c": "#b65b3b"}, {"n": "Areia", "c": "#cdb99b"}]}, {"id": "desk", "cat": "Escritório", "name": "Secretária Maianga", "w": 1.4, "d": 0.65, "h": 0.75, "price": 128000, "finishes": [{"n": "Nogueira", "c": "#6b4a33"}, {"n": "Carvalho claro", "c": "#c7a273"}, {"n": "Preto fosco", "c": "#232325"}, {"n": "Branco", "c": "#ece9e4"}]}, {"id": "shelf", "cat": "Escritório", "name": "Estante Cazenga", "w": 0.9, "d": 0.35, "h": 1.9, "price": 112000, "finishes": [{"n": "Nogueira", "c": "#6b4a33"}, {"n": "Carvalho claro", "c": "#c7a273"}, {"n": "Preto fosco", "c": "#232325"}, {"n": "Branco", "c": "#ece9e4"}]}, {"id": "tv", "cat": "Sala", "name": "Móvel de TV Marginal", "w": 1.8, "d": 0.4, "h": 0.5, "price": 134000, "finishes": [{"n": "Nogueira", "c": "#6b4a33"}, {"n": "Carvalho claro", "c": "#c7a273"}, {"n": "Preto fosco", "c": "#232325"}, {"n": "Branco", "c": "#ece9e4"}]}, {"id": "bed", "cat": "Quarto", "name": "Cama casal Samba", "w": 1.76, "d": 2.1, "h": 1, "price": 312000, "finishes": [{"n": "Cinza grafite", "c": "#5b5f6b"}, {"n": "Azul petróleo", "c": "#2a7184"}, {"n": "Terracota", "c": "#b65b3b"}, {"n": "Areia", "c": "#cdb99b"}]}, {"id": "wardrobe", "cat": "Quarto", "name": "Roupeiro 3 portas Viana", "w": 1.5, "d": 0.6, "h": 2.1, "price": 356000, "finishes": [{"n": "Nogueira", "c": "#6b4a33"}, {"n": "Carvalho claro", "c": "#c7a273"}, {"n": "Preto fosco", "c": "#232325"}, {"n": "Branco", "c": "#ece9e4"}]}, {"id": "bedside", "cat": "Quarto", "name": "Mesa de cabeceira Ingombota", "w": 0.45, "d": 0.4, "h": 0.5, "price": 46000, "finishes": [{"n": "Nogueira", "c": "#6b4a33"}, {"n": "Carvalho claro", "c": "#c7a273"}, {"n": "Preto fosco", "c": "#232325"}, {"n": "Branco", "c": "#ece9e4"}]}];
+const mv=document.getElementById('mv');let cur=CAT[0],fin=0;
+const kz=n=>new Intl.NumberFormat('pt-PT').format(n).replace(/\u00a0/g,' ')+' Kz';
+function tint(hex,l){const c=parseInt(hex.slice(1),16);let r=c>>16,g=(c>>8)&255,b=c&255;if(l){r+=(255-r)*.06;g+=(255-g)*.06;b+=(255-b)*.06}return [r/255,g/255,b/255,1].map((v,i)=>i<3?Math.pow(v,2.2):v)}
+function paint(){const m=mv.model;if(!m)return;const f=cur.finishes[fin].c;m.materials.forEach(mt=>{if(mt.name==='main')mt.pbrMetallicRoughness.setBaseColorFactor(tint(f,0));if(mt.name==='main_light')mt.pbrMetallicRoughness.setBaseColorFactor(tint(f,1))})}
+mv.addEventListener('load',paint);
+function show(id,keep){cur=CAT.find(x=>x.id===id)||CAT[0];if(!keep)fin=0;
+ mv.src='models/'+cur.id+'.glb';document.getElementById('cat').textContent=cur.cat;document.getElementById('nm').textContent=cur.name;document.getElementById('pr').textContent=kz(cur.price);
+ w.textContent=Math.round(cur.w*100);d.textContent=Math.round(cur.d*100);h.textContent=Math.round(cur.h*100);
+ document.getElementById('sw').innerHTML=cur.finishes.map((f,i)=>`<button class="${i===fin?'on':''}" data-i="${i}" title="${f.n}" style="--c:${f.c}"></button>`).join('')+`<span class="note">${cur.finishes[fin].n}</span>`;
+ document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('on',b.dataset.id===cur.id));
+ const txt=`Olha este ${cur.name} (${cur.finishes[fin].n}). Abre o link e vê-o na tua sala em tamanho real: ${location.href.split('#')[0]}#${cur.id}`;
+ document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(txt);if(keep)paint();}
+document.getElementById('list').innerHTML=CAT.map(x=>`<button data-id="${x.id}"><b>${x.name}</b><span>${Math.round(x.w*100)} × ${Math.round(x.d*100)} × ${Math.round(x.h*100)} cm</span></button>`).join('');
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.id}});
+document.getElementById('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fin=+b.dataset.i;show(cur.id,true)}});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script></body></html>

@@ -1,0 +1,353 @@
+[
+ {
+  "id": "sofa3",
+  "cat": "Sofás",
+  "name": "Sofá Luanda 3 lugares",
+  "w": 2.1,
+  "d": 0.95,
+  "h": 0.85,
+  "price": 289000,
+  "finishes": [
+   {
+    "n": "Cinza grafite",
+    "c": "#5b5f6b"
+   },
+   {
+    "n": "Azul petróleo",
+    "c": "#2a7184"
+   },
+   {
+    "n": "Terracota",
+    "c": "#b65b3b"
+   },
+   {
+    "n": "Areia",
+    "c": "#cdb99b"
+   }
+  ]
+ },
+ {
+  "id": "sofa2",
+  "cat": "Sofás",
+  "name": "Sofá Kilamba 2 lugares",
+  "w": 1.6,
+  "d": 0.92,
+  "h": 0.85,
+  "price": 219000,
+  "finishes": [
+   {
+    "n": "Cinza grafite",
+    "c": "#5b5f6b"
+   },
+   {
+    "n": "Azul petróleo",
+    "c": "#2a7184"
+   },
+   {
+    "n": "Terracota",
+    "c": "#b65b3b"
+   },
+   {
+    "n": "Areia",
+    "c": "#cdb99b"
+   }
+  ]
+ },
+ {
+  "id": "corner",
+  "cat": "Sofás",
+  "name": "Sofá de canto Talatona",
+  "w": 2.6,
+  "d": 1.7,
+  "h": 0.85,
+  "price": 465000,
+  "finishes": [
+   {
+    "n": "Cinza grafite",
+    "c": "#5b5f6b"
+   },
+   {
+    "n": "Azul petróleo",
+    "c": "#2a7184"
+   },
+   {
+    "n": "Terracota",
+    "c": "#b65b3b"
+   },
+   {
+    "n": "Areia",
+    "c": "#cdb99b"
+   }
+  ]
+ },
+ {
+  "id": "arm",
+  "cat": "Sofás",
+  "name": "Poltrona Benguela",
+  "w": 0.8,
+  "d": 0.82,
+  "h": 0.85,
+  "price": 98000,
+  "finishes": [
+   {
+    "n": "Cinza grafite",
+    "c": "#5b5f6b"
+   },
+   {
+    "n": "Azul petróleo",
+    "c": "#2a7184"
+   },
+   {
+    "n": "Terracota",
+    "c": "#b65b3b"
+   },
+   {
+    "n": "Areia",
+    "c": "#cdb99b"
+   }
+  ]
+ },
+ {
+  "id": "coffee",
+  "cat": "Mesas",
+  "name": "Mesa de centro Kianda",
+  "w": 0.9,
+  "d": 0.9,
+  "h": 0.42,
+  "price": 72000,
+  "finishes": [
+   {
+    "n": "Nogueira",
+    "c": "#6b4a33"
+   },
+   {
+    "n": "Carvalho claro",
+    "c": "#c7a273"
+   },
+   {
+    "n": "Preto fosco",
+    "c": "#232325"
+   },
+   {
+    "n": "Branco",
+    "c": "#ece9e4"
+   }
+  ]
+ },
+ {
+  "id": "dining",
+  "cat": "Mesas",
+  "name": "Mesa de jantar Mussulo",
+  "w": 1.8,
+  "d": 0.9,
+  "h": 0.75,
+  "price": 245000,
+  "finishes": [
+   {
+    "n": "Nogueira",
+    "c": "#6b4a33"
+   },
+   {
+    "n": "Carvalho claro",
+    "c": "#c7a273"
+   },
+   {
+    "n": "Preto fosco",
+    "c": "#232325"
+   },
+   {
+    "n": "Branco",
+    "c": "#ece9e4"
+   }
+  ]
+ },
+ {
+  "id": "chair",
+  "cat": "Mesas",
+  "name": "Cadeira Ilha",
+  "w": 0.45,
+  "d": 0.47,
+  "h": 0.9,
+  "price": 34000,
+  "finishes": [
+   {
+    "n": "Cinza grafite",
+    "c": "#5b5f6b"
+   },
+   {
+    "n": "Azul petróleo",
+    "c": "#2a7184"
+   },
+   {
+    "n": "Terracota",
+    "c": "#b65b3b"
+   },
+   {
+    "n": "Areia",
+    "c": "#cdb99b"
+   }
+  ]
+ },
+ {
+  "id": "desk",
+  "cat": "Escritório",
+  "name": "Secretária Maianga",
+  "w": 1.4,
+  "d": 0.65,
+  "h": 0.75,
+  "price": 128000,
+  "finishes": [
+   {
+    "n": "Nogueira",
+    "c": "#6b4a33"
+   },
+   {
+    "n": "Carvalho claro",
+    "c": "#c7a273"
+   },
+   {
+    "n": "Preto fosco",
+    "c": "#232325"
+   },
+   {
+    "n": "Branco",
+    "c": "#ece9e4"
+   }
+  ]
+ },
+ {
+  "id": "shelf",
+  "cat": "Escritório",
+  "name": "Estante Cazenga",
+  "w": 0.9,
+  "d": 0.35,
+  "h": 1.9,
+  "price": 112000,
+  "finishes": [
+   {
+    "n": "Nogueira",
+    "c": "#6b4a33"
+   },
+   {
+    "n": "Carvalho claro",
+    "c": "#c7a273"
+   },
+   {
+    "n": "Preto fosco",
+    "c": "#232325"
+   },
+   {
+    "n": "Branco",
+    "c": "#ece9e4"
+   }
+  ]
+ },
+ {
+  "id": "tv",
+  "cat": "Sala",
+  "name": "Móvel de TV Marginal",
+  "w": 1.8,
+  "d": 0.4,
+  "h": 0.5,
+  "price": 134000,
+  "finishes": [
+   {
+    "n": "Nogueira",
+    "c": "#6b4a33"
+   },
+   {
+    "n": "Carvalho claro",
+    "c": "#c7a273"
+   },
+   {
+    "n": "Preto fosco",
+    "c": "#232325"
+   },
+   {
+    "n": "Branco",
+    "c": "#ece9e4"
+   }
+  ]
+ },
+ {
+  "id": "bed",
+  "cat": "Quarto",
+  "name": "Cama casal Samba",
+  "w": 1.76,
+  "d": 2.1,
+  "h": 1,
+  "price": 312000,
+  "finishes": [
+   {
+    "n": "Cinza grafite",
+    "c": "#5b5f6b"
+   },
+   {
+    "n": "Azul petróleo",
+    "c": "#2a7184"
+   },
+   {
+    "n": "Terracota",
+    "c": "#b65b3b"
+   },
+   {
+    "n": "Areia",
+    "c": "#cdb99b"
+   }
+  ]
+ },
+ {
+  "id": "wardrobe",
+  "cat": "Quarto",
+  "name": "Roupeiro 3 portas Viana",
+  "w": 1.5,
+  "d": 0.6,
+  "h": 2.1,
+  "price": 356000,
+  "finishes": [
+   {
+    "n": "Nogueira",
+    "c": "#6b4a33"
+   },
+   {
+    "n": "Carvalho claro",
+    "c": "#c7a273"
+   },
+   {
+    "n": "Preto fosco",
+    "c": "#232325"
+   },
+   {
+    "n": "Branco",
+    "c": "#ece9e4"
+   }
+  ]
+ },
+ {
+  "id": "bedside",
+  "cat": "Quarto",
+  "name": "Mesa de cabeceira Ingombota",
+  "w": 0.45,
+  "d": 0.4,
+  "h": 0.5,
+  "price": 46000,
+  "finishes": [
+   {
+    "n": "Nogueira",
+    "c": "#6b4a33"
+   },
+   {
+    "n": "Carvalho claro",
+    "c": "#c7a273"
+   },
+   {
+    "n": "Preto fosco",
+    "c": "#232325"
+   },
+   {
+    "n": "Branco",
+    "c": "#ece9e4"
+   }
+  ]
+ }
+]

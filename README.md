@@ -8,6 +8,9 @@ Segue a identidade nova: wordmark "creαtive mode" em Unbounded, preto e branco,
 
 ```
 index.html              Página principal (abertura, serviços, porquê, produtos, método, sobre, contacto)
+decora.html             Página do decoRA (demo incorporada), com versão em en/
+decora/app.html         Demonstração do decoRA (sala 3D, modo câmara, portal da loja)
+decora/ar/              Página de RA do telemóvel e modelos GLB
 assets/styles.css       Estilos base e camada mobile
 assets/main.js          Menu móvel
 assets/favicon.svg      Símbolo
