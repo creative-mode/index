@@ -1,0 +1,32 @@
+# Creative Mode
+
+> Creative Mode (Modo Criativo - Comércio e Serviços, (SU), Lda) é uma equipa de tecnologia em Luanda, Angola. Desenvolve produtos de software de ponta a ponta, automatiza processos de negócio com BPM e Camunda, trabalha com IA e dados e faz branding e design, para que os clientes se concentrem no seu negócio.
+
+- Localização: Luanda, Angola. Trabalha com clientes em todo o país.
+- Línguas: português e inglês.
+- Contacto: ola@creativemode.ao
+- Site: https://creativemode.ao/ (versão em inglês em https://creativemode.ao/en/)
+
+## Serviços
+
+- [Software](https://creativemode.ao/servicos.html#software): aplicações web e móveis, integrações e plataformas cloud.
+- [BPM e Automação](https://creativemode.ao/servicos.html#bpm): processos mapeados em BPMN, automatizados e monitorizados, com Camunda.
+- [IA e Dados](https://creativemode.ao/servicos.html#ia): análise de dados, modelos e decisões orientadas por dados.
+- [Branding e Design](https://creativemode.ao/servicos.html#design): identidade visual, design de produto e comunicação visual.
+- [Como trabalhamos](https://creativemode.ao/sobre.html): do diagnóstico à operação, com uma só equipa.
+
+## Produtos
+
+- [Kixi](https://creativemode.ao/kixi.html): estudo e preparação de exames para alunos, com OCR de provas, progresso por tema e tutor de IA.
+- [SchoolOps](https://creativemode.ao/schoolops.html): os processos da escola mapeados e automatizados (inscrições, pautas, matrículas e reclamações).
+- [decoRA](https://creativemode.ao/decora.html): realidade aumentada para lojas de móveis; o cliente vê o móvel em casa, em tamanho real, antes de comprar.
+
+## Clientes e casos
+
+- [Clientes](https://creativemode.ao/clientes.html): as marcas com quem a Creative Mode trabalhou.
+- [Alexandre Buzi](https://creativemode.ao/clientes-alexandre-buzi.html): agência de logística de Cabinda. Rebranding completo, manual da marca, design UI/UX e site institucional com pedidos de cotação. O site mediu 100 em acessibilidade e 100 em SEO técnico no Lighthouse (Dezembro de 2026).
+
+## Optional
+
+- [English version](https://creativemode.ao/en/)
+- [GitHub](https://github.com/creative-mode)
