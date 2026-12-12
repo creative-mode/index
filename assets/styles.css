@@ -612,25 +612,6 @@ main { overflow-x: clip; }
   .globe-canvas { position: absolute; top: 0; left: 0; }
 }
 
-/* ===================================================================
-   Secções em camadas: cada secção fica presa e a seguinte desliza por cima,
-   como cartões empilhados. A secção tapada encolhe e escurece um pouco.
-   =================================================================== */
-.layered main > section { position: sticky; top: var(--stick, 0px); transform: scale(calc(1 - var(--cover, 0) * .05)); transform-origin: 50% 0; box-shadow: 0 -16px 32px rgba(10, 10, 10, .10), inset 0 0 0 100vmax rgba(10, 10, 10, calc(var(--cover, 0) * .28)); }
-.layered main > section:first-child { box-shadow: inset 0 0 0 100vmax rgba(10, 10, 10, calc(var(--cover, 0) * .28)); }
-/* secções que eram só uma coluna centrada passam a ocupar a largura toda, com o conteúdo à mesma medida */
-.layered main > section.wrap { max-width: none; padding-inline: max(var(--gutter), calc((100% - 1280px) / 2 + var(--gutter))); }
-.layered main > section:not(.shape) { background: #fff; }
-.layered main > section + section { border-radius: clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px) 0 0; overflow: hidden; }
-.layered main > section + section::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(255, 255, 255, .5); z-index: 3; pointer-events: none; }
-.layered main > section .edge { display: none; }
-.layered main > section:not(.shape) { position: sticky; }
-.layered main > section > .wrap { position: relative; }
-.layered .shape-hero { padding-bottom: clamp(72px, 9vw, 140px); }
-.layered .is-tint .services { padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(64px, 8vw, 112px); }
-.layered .cta-shape { padding-top: clamp(72px, 9vw, 128px); }
-.layered .foot { position: relative; z-index: 1; }
-
 /* Botão secundário sobre fundos de cor */
 .btn-outline-light { color: #fff; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .85); }
 .btn-outline-light:hover { background: #fff; color: var(--ink); }
@@ -645,3 +626,13 @@ main { overflow-x: clip; }
 .summary-list dd { margin: 0; color: var(--soft); line-height: 1.55; }
 .summary-list a { color: var(--purple); font-weight: 600; }
 @media (max-width: 760px) { .summary, .summary-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===================================================================
+   Movimento com GSAP (assets/motion.js). O título de abertura espera pelo
+   script, mas aparece sozinho ao fim de 2,5 s se o script não chegar.
+   Com o GSAP activo, as animações de scroll do CSS dão lugar às dele.
+   =================================================================== */
+html.gs .shape-hero h1 { visibility: hidden; animation: gs-falha 0s 2.5s forwards; }
+@keyframes gs-falha { to { visibility: visible; } }
+.gs-on .reveal, .gs-on .scrub { animation: none !important; }
+.gs-on .scrub { color: inherit; background: none; }

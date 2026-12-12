@@ -6,7 +6,7 @@ import glob, hashlib, os, re
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(RAIZ)
-FICHEIROS = ['styles.css', 'main.js', 'clientes.js', 'globo-pontos.js']
+FICHEIROS = ['styles.css', 'main.js', 'clientes.js', 'globo-pontos.js', 'gsap.min.js', 'motion.js']
 versao = {f: hashlib.sha1(open('assets/' + f, 'rb').read()).hexdigest()[:8] for f in FICHEIROS}
 for p in glob.glob('*.html') + glob.glob('en/*.html') + glob.glob('decora/*.html'):
     s = open(p).read(); o = s
