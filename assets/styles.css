@@ -1,3 +1,9 @@
+/* Letras alojadas no próprio site (OFL): o texto aparece sem esperar por outro servidor */
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/unbounded-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Unbounded'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/unbounded-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/archivo-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/archivo-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Archivo'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/archivo-latin-600-normal.woff2) format('woff2'); }
 /* Creative Mode · site
    Light mode: white paper, black type, purple as the accent.
    The brand shapes (ring, half fill, capsule, chevron and the alpha's slant)
@@ -595,3 +601,13 @@ main { overflow-x: clip; }
 .is-ink .globe-card .chips a { background: var(--tint); color: var(--purple); }
 .is-ink .globe-card .chips a:hover { background: var(--purple); color: #fff; }
 .is-tint .chips a, .is-tint .chips span { background: #fff; }
+
+/* Texto só para leitores de ecrã */
+.vh { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Palavra em destaque no topo roxo: 4,2:1 sobre o roxo (texto grande pede 3:1) */
+.is-purple .hero h1 em { color: #F3B9F8; }
+/* O globo reserva o seu quadrado antes de ser desenhado, para nada saltar */
+@media (max-width: 760px) {
+  .globe::before { content: ""; display: block; aspect-ratio: 1; }
+  .globe-canvas { position: absolute; top: 0; left: 0; }
+}
