@@ -11,6 +11,11 @@ index.html              Página principal (abertura, serviços, porquê, produto
 decora.html             Página do decoRA (demo incorporada), com versão em en/
 decora/app.html         Demonstração do decoRA (sala 3D, modo câmara, portal da loja)
 decora/ar/              Página de RA do telemóvel e modelos GLB
+clientes.html           Clientes: globo de marcas e um cartão por caso, com versão em en/
+clientes-<marca>.html   Página de caso de cada cliente (trabalho, serviços, resultados, antes e depois)
+assets/clientes.js      Globo de clientes, lista de clientes e comparador antes e depois
+assets/globo-pontos.js  Pontos de terra do globo (Natural Earth, domínio público)
+assets/clientes/        Imagens de cada caso
 assets/styles.css       Estilos base e camada mobile
 assets/main.js          Menu móvel
 assets/favicon.svg      Símbolo
@@ -34,3 +39,9 @@ O workflow `.github/workflows/pages.yml` publica o site no GitHub Pages a cada p
 ## Contacto
 
 Os botões de contacto abrem um email para `ola@creativemode.ao`.
+
+## Juntar um cliente
+
+1. Acrescentar a marca à lista `CLIENTS` em `assets/clientes.js` (nome, latitude e longitude, logótipo, sector, serviços, resumo e página).
+2. Criar a página `clientes-<marca>.html` (e a de `en/`) a partir de `clientes-alexandre-buzi.html`, com as imagens em `assets/clientes/<marca>/`.
+3. Juntar o cartão do caso em `clientes.html` e o botão da marca na secção Clientes de `index.html`.
