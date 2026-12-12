@@ -45,3 +45,7 @@ Os botões de contacto abrem um email para `ola@creativemode.ao`.
 1. Acrescentar a marca à lista `CLIENTS` em `assets/clientes.js` (nome, latitude e longitude, logótipo, sector, serviços, resumo e página).
 2. Criar a página `clientes-<marca>.html` (e a de `en/`) a partir de `clientes-alexandre-buzi.html`, com as imagens em `assets/clientes/<marca>/`.
 3. Juntar o cartão do caso em `clientes.html` e o botão da marca na secção Clientes de `index.html`.
+
+## Versões dos ficheiros
+
+As páginas pedem `styles.css`, `main.js` e os scripts de clientes com `?v=<hash>`. Depois de mudar um ficheiro em `assets/`, correr `python3 tools/versao.py` antes do commit, para os visitantes receberem logo a versão nova em vez da que o browser guardou.
