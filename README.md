@@ -60,6 +60,6 @@ As páginas pedem `styles.css`, `main.js` e os scripts de clientes com `?v=<hash
 
 ## Movimento (GSAP)
 
-`assets/motion.js` anima o site com GSAP (`assets/gsap.min.js`, com ScrollTrigger, SplitText, ScrambleText e DrawSVG, licença standard sem custos). Cada animação liga-se a um serviço: o título de abertura sobe linha a linha, o manifesto acende palavra a palavra, e nas capas de Serviços o Software empilha camadas, o BPM liga nós com o tracejado a correr, os Dados crescem como barras e as formas do Branding encaixam.
+`assets/motion.js` anima o site com GSAP (`assets/gsap.min.js`, com ScrollTrigger, SplitText e DrawSVG, licença standard sem custos). Cada animação liga-se a um serviço: o título de abertura sobe linha a linha, o manifesto acende palavra a palavra, e nas capas de Serviços o Software empilha camadas, o BPM liga nós com o tracejado a correr, os Dados crescem como barras e as formas do Branding encaixam.
 
 Tudo o que é animado começa visível no CSS. Com "reduzir movimento" o script não faz nada, e o título de abertura aparece sozinho ao fim de 2,5 s se o script não chegar. Depois de mexer em `motion.js` corre `python3 tools/versao.py`.

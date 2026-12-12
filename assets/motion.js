@@ -6,7 +6,7 @@
 (function () {
   var root = document.documentElement;
   if (!window.gsap || !window.ScrollTrigger || !window.SplitText) { root.classList.remove('gs'); return; }
-  gsap.registerPlugin(ScrollTrigger, SplitText, window.ScrambleTextPlugin, window.DrawSVGPlugin);
+  gsap.registerPlugin(ScrollTrigger, SplitText, window.DrawSVGPlugin);
 
   var mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', function () {
@@ -109,13 +109,15 @@
       done.push(cover);
     });
 
-    /* 8. Contacto: o e-mail decifra-se, como um sistema a responder; a seta da forma entra pela direita */
+    /* 8. Contacto: o e-mail sobe de dentro de uma máscara, como os títulos; a seta da forma entra pela direita */
     $$('.cta-inner .mail').forEach(function (el) {
-      if (!window.ScrambleTextPlugin) return;
-      var txt = el.textContent;
-      ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: function () {
-        gsap.to(el, { duration: 1.2, scrambleText: { text: txt, chars: 'lowerCase', revealDelay: .25, speed: .6 } });
-      } });
+      SplitText.create(el, {
+        type: 'lines', mask: 'lines', autoSplit: true, aria: 'none',
+        onSplit: function (self) {
+          return gsap.from(self.lines, { yPercent: 105, duration: 1, ease: EASE, delay: .15,
+            scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+        }
+      });
     });
     $$('.blob-cta').forEach(function (el) {
       gsap.fromTo(el, { xPercent: 22, rotation: 8 }, { xPercent: 0, rotation: 0, ease: 'none',
