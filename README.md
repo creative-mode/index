@@ -58,8 +58,8 @@ As páginas pedem `styles.css`, `main.js` e os scripts de clientes com `?v=<hash
 - `404.html`: página de erro com links para o início e os serviços.
 - `assets/fonts/`: Unbounded e Archivo alojadas no site (licença OFL), sem pedidos ao Google Fonts.
 
-## Secções em camadas
+## Movimento (GSAP)
 
-Em todas as páginas, cada secção de `main` fica presa no ecrã e a seguinte desliza por cima, como cartões empilhados (`assets/main.js`, fim do ficheiro, e o bloco "Secções em camadas" em `styles.css`). A secção tapada encolhe e escurece um pouco; com movimento reduzido isso desliga-se e fica só o empilhar. Secções mais altas do que o ecrã rolam até ao fim antes de ficarem presas.
+`assets/motion.js` anima o site com GSAP (`assets/gsap.min.js`, com ScrollTrigger, SplitText, ScrambleText e DrawSVG, licença standard sem custos). Cada animação liga-se a um serviço: o título de abertura sobe linha a linha, o manifesto acende palavra a palavra, e nas capas de Serviços o Software empilha camadas, o BPM liga nós com o tracejado a correr, os Dados crescem como barras e as formas do Branding encaixam.
 
-`docs/evidencias/` guarda as capturas usadas nos pull requests; não é indexado (`robots.txt`).
+Tudo o que é animado começa visível no CSS. Com "reduzir movimento" o script não faz nada, e o título de abertura aparece sozinho ao fim de 2,5 s se o script não chegar. Depois de mexer em `motion.js` corre `python3 tools/versao.py`.

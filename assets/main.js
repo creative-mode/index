@@ -12,9 +12,7 @@
   var title = opening && opening.querySelector('h1');
   function onScroll() {
     var h = header.offsetHeight;
-    // com as secções em camadas a abertura fica parada; conta também quando a secção seguinte a tapa
-    var next = opening && opening.nextElementSibling;
-    var past = !opening || (title ? title.getBoundingClientRect().top + 6 : opening.getBoundingClientRect().bottom) <= h || (next && next.getBoundingClientRect().top <= h);
+    var past = !opening || (title ? title.getBoundingClientRect().top + 6 : opening.getBoundingClientRect().bottom) <= h;
     var open = document.body.classList.contains('nav-open') || !!header.querySelector('.nav-item[aria-expanded="true"]');
     header.classList.toggle('solid', past || open);
   }
@@ -84,43 +82,10 @@
   phone.addEventListener && phone.addEventListener('change', function () { setPhoneMenu(false); });
 
   // phone CTA bar: appears after the hero, hides at the contact block
-  if (bar && hero && contact) {
-    // a abertura fica parada por baixo das camadas, por isso conta a posição da secção que a tapa
-    var afterHero = hero.nextElementSibling;
-    var updateBar = function () {
-      var pastHero = afterHero ? afterHero.getBoundingClientRect().top <= window.innerHeight * 0.5 : true;
-      var c = contact.getBoundingClientRect();
-      var atContact = c.top < window.innerHeight && c.bottom > 0;
-      bar.classList.toggle('show', pastHero && !atContact);
-    };
-    window.addEventListener('scroll', updateBar, { passive: true });
-    window.addEventListener('resize', updateBar);
-    updateBar();
-  }
-
-  // secções em camadas: cada secção fica presa e a seguinte desliza por cima dela.
-  // As secções mais altas do que o ecrã só ficam presas quando chegam ao fim.
-  var layers = [].slice.call(document.querySelectorAll('main > section'));
-  if (layers.length > 1 && 'CSS' in window && CSS.supports('position', 'sticky')) {
-    document.documentElement.classList.add('layered');
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var fit = function () {
-      layers.forEach(function (s) { s.style.setProperty('--stick', Math.min(0, window.innerHeight - s.offsetHeight) + 'px'); });
-    };
-    var cover = function () {
-      for (var i = 0; i < layers.length - 1; i++) {
-        var t = layers[i + 1].getBoundingClientRect().top;
-        var p = still.matches ? 0 : Math.max(0, Math.min(1, 1 - t / window.innerHeight));
-        layers[i].style.setProperty('--cover', p.toFixed(3));
-      }
-    };
-    var queued = false;
-    window.addEventListener('scroll', function () {
-      if (queued) return; queued = true;
-      requestAnimationFrame(function () { queued = false; cover(); });
-    }, { passive: true });
-    window.addEventListener('resize', function () { fit(); cover(); });
-    window.addEventListener('load', fit);
-    fit(); cover();
+  if ('IntersectionObserver' in window && bar && hero && contact) {
+    var pastHero = false, atContact = false;
+    var update = function () { bar.classList.toggle('show', pastHero && !atContact); };
+    new IntersectionObserver(function (es) { pastHero = !es[0].isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(function (es) { atContact = es[0].isIntersecting; update(); }).observe(contact);
   }
 })();
