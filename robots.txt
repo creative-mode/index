@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /tools/
 
 Sitemap: https://creativemode.ao/sitemap.xml

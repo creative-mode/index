@@ -57,3 +57,9 @@ As páginas pedem `styles.css`, `main.js` e os scripts de clientes com `?v=<hash
 - `llms.txt`: resumo factual da empresa para assistentes de IA. Actualizar quando mudar um serviço, um produto ou um caso.
 - `404.html`: página de erro com links para o início e os serviços.
 - `assets/fonts/`: Unbounded e Archivo alojadas no site (licença OFL), sem pedidos ao Google Fonts.
+
+## Secções em camadas
+
+Em todas as páginas, cada secção de `main` fica presa no ecrã e a seguinte desliza por cima, como cartões empilhados (`assets/main.js`, fim do ficheiro, e o bloco "Secções em camadas" em `styles.css`). A secção tapada encolhe e escurece um pouco; com movimento reduzido isso desliga-se e fica só o empilhar. Secções mais altas do que o ecrã rolam até ao fim antes de ficarem presas.
+
+`docs/evidencias/` guarda as capturas usadas nos pull requests; não é indexado (`robots.txt`).
