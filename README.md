@@ -49,3 +49,11 @@ Os botões de contacto abrem um email para `ola@creativemode.ao`.
 ## Versões dos ficheiros
 
 As páginas pedem `styles.css`, `main.js` e os scripts de clientes com `?v=<hash>`. Depois de mudar um ficheiro em `assets/`, correr `python3 tools/versao.py` antes do commit, para os visitantes receberem logo a versão nova em vez da que o browser guardou.
+
+## Pesquisa e IA
+
+- `robots.txt` e `sitemap.xml`: o sitemap lista as páginas PT e EN com hreflang. Ao criar uma página, juntá-la ao sitemap.
+- Cada página tem, entre `<!-- seo -->` e `<!-- /seo -->`: URL canónico, hreflang (pt, en, x-default), Open Graph com `assets/og.jpg`, ícones e dados estruturados em JSON-LD (Organization em todas; WebSite e FAQPage no início; Service nos serviços; BreadcrumbList nas páginas internas; CreativeWork nos casos; SoftwareApplication nos produtos).
+- `llms.txt`: resumo factual da empresa para assistentes de IA. Actualizar quando mudar um serviço, um produto ou um caso.
+- `404.html`: página de erro com links para o início e os serviços.
+- `assets/fonts/`: Unbounded e Archivo alojadas no site (licença OFL), sem pedidos ao Google Fonts.
