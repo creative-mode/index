@@ -27,6 +27,8 @@
     }
   ];
   window.CM_CLIENTS = CLIENTS;
+  // Logótipos sempre monocromáticos no roxo da creative mode: o ficheiro da marca serve de máscara.
+  function mark(c) { return '<span class="mark" style="--logo:url(' + new URL(BASE + c.logo, document.baseURI).href + ')" aria-hidden="true"></span>'; }
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var RAD = Math.PI / 180;
@@ -49,15 +51,18 @@
       pts[3 * i + 2] = Math.cos(la) * Math.cos(lo);
     }
     var rotLon = -14, rotLat = 8, target = null, dragging = false, lastX = 0, lastY = 0, idleUntil = 0, size = 0, dpr = 1;
-    var markers = [], card = host.querySelector('.globe-card'), active = null;
+    var markers = [], card = host.querySelector('.globe-card'), active = null, hover = false;
 
     CLIENTS.forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'globe-pin';
       b.setAttribute('aria-label', c.name + ', ' + t(c.place));
-      b.innerHTML = '<span class="globe-pin-dot"><img src="' + BASE + c.logo + '" alt=""></span><span class="globe-pin-name">' + c.name + '</span>';
+      b.innerHTML = '<span class="globe-pin-dot">' + mark(c) + '</span><span class="globe-pin-name">' + c.name + '</span>';
       b.addEventListener('click', function () { select(c.id, true); });
+      // o globo pára enquanto o rato está sobre a marca, para ser fácil de carregar
+      b.addEventListener('pointerenter', function () { hover = true; });
+      b.addEventListener('pointerleave', function () { hover = false; idleUntil = performance.now() + 800; });
       host.appendChild(b);
       markers.push({ c: c, el: b });
     });
@@ -120,7 +125,7 @@
         rotLon += dl * 0.08; rotLat += dt * 0.08;
         if (Math.abs(dl) < 0.05 && Math.abs(dt) < 0.05) { rotLon = target[0]; rotLat = target[1]; target = null; }
         draw();
-      } else if (!dragging && !reduce && now > idleUntil && !active) {
+      } else if (!dragging && !hover && !reduce && now > idleUntil && !active) {
         rotLon -= 0.06; draw();
       }
       requestAnimationFrame(tick);
@@ -135,7 +140,7 @@
       markers.forEach(function (m) { m.el.classList.toggle('is-active', m.c === c); m.el.setAttribute('aria-expanded', String(m.c === c)); });
       if (card) {
         card.innerHTML =
-          '<div class="globe-card-head"><span class="globe-card-logo"><img src="' + BASE + c.logo + '" alt=""></span><div><p class="globe-card-name">' + c.name + '</p><p class="globe-card-meta">' + t(c.sector) + ' · ' + t(c.place) + '</p></div>' +
+          '<div class="globe-card-head"><span class="globe-card-logo">' + mark(c) + '</span><div><p class="globe-card-name">' + c.name + '</p><p class="globe-card-meta">' + t(c.sector) + ' · ' + t(c.place) + '</p></div>' +
           '<button type="button" class="globe-card-x" aria-label="' + (EN ? 'Close' : 'Fechar') + '"></button></div>' +
           '<p class="globe-card-sum">' + t(c.summary) + '</p>' +
           '<ul class="chips">' + c.services.map(function (s) { return '<li><a href="' + s.href + '">' + t(s) + '</a></li>'; }).join('') + '</ul>' +
